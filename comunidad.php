@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-require_once __DIR__ . "/conexion.php";
+
 
 
 $archivoVisitas = __DIR__ . '/datos/contador_visitas.json';
