@@ -258,31 +258,15 @@ $encuestas = leerDatosComunidad($archivoEncuestas);
 $sugerencias = leerDatosComunidad($archivoSugerencias);
 $reaccionesSugerencias = leerDatosComunidad($archivoMeGusta);
 
-$consultaComentarios = $conexion->query(
-    "SELECT id, nombre AS correo, comentario AS texto, fecha
-     FROM comentarios
-     ORDER BY id ASC"
-);
-
-$comentarios = $consultaComentarios->fetchAll();
-
-foreach ($comentarios as &$comentario) {
-    $consultaRespuestas = $conexion->prepare(
-        "SELECT correo, texto, fecha
-         FROM respuestas_comentarios
-         WHERE comentario_id = ?
-         ORDER BY id ASC"
-    );
-
-    $consultaRespuestas->execute([$comentario["id"]]);
-    $comentario["respuestas"] = $consultaRespuestas->fetchAll();
-}
-
-unset($comentario);
-
 
 /* =====================================
-   GUARDAR NUEVOS COMENTARIOS EN MYSQL
+   LEER COMENTARIOS DESDE JSON
+===================================== */
+
+$comentarios = leerDatosComunidad($archivoComentarios);
+
+/* =====================================
+   GUARDAR NUEVOS COMENTARIOS EN JSON
 ===================================== */
 
 if (
@@ -293,20 +277,33 @@ if (
     $correo = strtolower(trim($_SESSION["correo"] ?? ""));
 
     if ($correo === "" || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+
         $_SESSION["mensaje_comunidad"] = "Debes iniciar sesión para comentar.";
 
     } elseif ($comentario === "" || mb_strlen($comentario) > 500) {
+
         $_SESSION["mensaje_comunidad"] = "Escribe un comentario de máximo 500 caracteres.";
 
     } else {
-        $consulta = $conexion->prepare(
-    "INSERT INTO comentarios (nombre, comentario, fecha)
-     VALUES (?, ?, NOW())"
-);
 
-        if ($consulta->execute([$correo, $comentario])) {
+        $comentarios = leerDatosComunidad($archivoComentarios);
+
+        $nuevoComentario = [
+            "id" => bin2hex(random_bytes(8)),
+            "correo" => $correo,
+            "texto" => $comentario,
+            "fecha" => date("Y-m-d H:i:s"),
+            "respuestas" => []
+        ];
+
+        $comentarios[] = $nuevoComentario;
+
+        if (guardarDatosComunidad($archivoComentarios, $comentarios)) {
+
             $_SESSION["mensaje_comunidad"] = "Tu comentario se publicó correctamente.";
+
         } else {
+
             $_SESSION["mensaje_comunidad"] = "No se pudo guardar el comentario.";
         }
     }
@@ -315,60 +312,80 @@ if (
     exit;
 }
 
-
 /* =====================================
-   GUARDAR RESPUESTAS EN MYSQL
+   GUARDAR RESPUESTAS EN JSON
 ===================================== */
 
 if (
     $_SERVER["REQUEST_METHOD"] === "POST"
     && isset($_POST["responder_comentario"])
 ) {
-    $idComentario = filter_var(
-        $_POST["id_comentario"] ?? "",
-        FILTER_VALIDATE_INT
-    );
+
+    $idComentario = trim($_POST["id_comentario"] ?? "");
 
     $respuesta = trim($_POST["respuesta_comentario"] ?? "");
+
     $correo = strtolower(trim($_SESSION["correo"] ?? ""));
 
     if ($correo === "" || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+
         $_SESSION["mensaje_comunidad"] = "Debes iniciar sesión para responder.";
 
-    } elseif (!$idComentario || $idComentario < 1) {
+    } elseif (!preg_match('/^[a-f0-9]{16}$/', $idComentario)) {
+
         $_SESSION["mensaje_comunidad"] = "El comentario seleccionado no es válido.";
 
     } elseif ($respuesta === "" || mb_strlen($respuesta) > 500) {
+
         $_SESSION["mensaje_comunidad"] = "Escribe una respuesta de máximo 500 caracteres.";
 
     } else {
-        $buscarComentario = $conexion->prepare(
-            "SELECT id FROM comentarios WHERE id = ?"
-        );
 
-        $buscarComentario->execute([$idComentario]);
+        $comentarios = leerDatosComunidad($archivoComentarios);
 
-        if (!$buscarComentario->fetch()) {
-            $_SESSION["mensaje_comunidad"] = "El comentario ya no existe.";
-        } else {
-            $consulta = $conexion->prepare(
-                "INSERT INTO respuestas_comentarios
-                 (comentario_id, correo, texto, fecha)
-                 VALUES (?, ?, ?, NOW())"
-            );
+        $encontrado = false;
 
-            if ($consulta->execute([$idComentario, $correo, $respuesta])) {
-                $_SESSION["mensaje_comunidad"] = "Tu respuesta se publicó correctamente.";
-            } else {
-                $_SESSION["mensaje_comunidad"] = "No se pudo guardar la respuesta.";
+        foreach ($comentarios as &$comentarioGuardado) {
+
+            if (($comentarioGuardado["id"] ?? "") === $idComentario) {
+
+                $encontrado = true;
+
+                if (!isset($comentarioGuardado["respuestas"]) ||
+                    !is_array($comentarioGuardado["respuestas"])) {
+
+                    $comentarioGuardado["respuestas"] = [];
+                }
+
+                $comentarioGuardado["respuestas"][] = [
+                    "correo" => $correo,
+                    "texto" => $respuesta,
+                    "fecha" => date("Y-m-d H:i:s")
+                ];
+
+                break;
             }
+        }
+
+        unset($comentarioGuardado);
+
+        if (!$encontrado) {
+
+            $_SESSION["mensaje_comunidad"] = "El comentario ya no existe.";
+
+        } elseif (guardarDatosComunidad($archivoComentarios, $comentarios)) {
+
+            $_SESSION["mensaje_comunidad"] = "Tu respuesta se publicó correctamente.";
+
+        } else {
+
+            $_SESSION["mensaje_comunidad"] = "No se pudo guardar la respuesta.";
         }
     }
 
     header("Location: comunidad.php#comentarios");
     exit;
 }
-
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["subir_archivo"])) {
     $categoria = strtolower(trim((string)($_POST["categoria"] ?? "")));
