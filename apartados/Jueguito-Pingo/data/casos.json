@@ -1,0 +1,115 @@
+{
+  "niveles": [
+    {
+      "id": 1,
+      "nombre": "Trámites Básicos",
+      "descripcion": "Elige el documento correcto para trámites comunes.",
+      "mecanica": "3 elecciones",
+      "casos": [
+        {
+          "id": "N1-C1",
+          "tipo": "eleccion",
+          "ciudadano": "Solicitante en ventanilla",
+          "solicitud": "Voy a contratar servicio de internet en casa y me piden comprobar mi domicilio actual.",
+          "respuesta_correcta": "cfe",
+          "explicacion": "El recibo de CFE funciona como comprobante de domicilio oficial."
+        },
+        {
+          "id": "N1-C2",
+          "tipo": "eleccion",
+          "ciudadano": "Trabajador de nuevo ingreso",
+          "solicitud": "Empiezo mi primer empleo formal y Recursos Humanos me pide mi número para darme de alta en el IMSS.",
+          "respuesta_correcta": "nss",
+          "explicacion": "El NSS es el número de 11 dígitos necesario para el alta en el IMSS."
+        },
+        {
+          "id": "N1-C3",
+          "tipo": "eleccion",
+          "ciudadano": "Madre de familia",
+          "solicitud": "Necesito inscribir a mi hijo en la escuela primaria y me piden el documento que acredita su nacimiento, edad y padres.",
+          "respuesta_correcta": "acta",
+          "explicacion": "El acta de nacimiento acredita el nombre completo, la edad y la filiación."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Identidad y Contacto",
+      "descripcion": "Identifica documentos de registro poblacional, contacto y registro civil.",
+      "mecanica": "3 elecciones",
+      "casos": [
+        {
+          "id": "N2-C1",
+          "tipo": "eleccion",
+          "ciudadano": "Estudiante universitario",
+          "solicitud": "Solicito una beca federal y el formulario me pide mi clave única de 18 caracteres de registro poblacional.",
+          "respuesta_correcta": "curp",
+          "explicacion": "La CURP es la clave única de 18 caracteres alfanuméricos de identidad poblacional."
+        },
+        {
+          "id": "N2-C2",
+          "tipo": "eleccion",
+          "ciudadano": "Usuario de portal digital",
+          "solicitud": "Voy a crear una cuenta en línea y necesito recibir avisos y enlaces para recuperar mi contraseña.",
+          "respuesta_correcta": "correo",
+          "explicacion": "El correo electrónico sirve para notificaciones digitales y recuperación de cuentas."
+        },
+        {
+          "id": "N2-C3",
+          "tipo": "eleccion",
+          "ciudadano": "Cliente bancario",
+          "solicitud": "Al abrir mi cuenta me piden comprobar físicamente dónde vivo con un recibo de luz reciente.",
+          "respuesta_correcta": "cfe",
+          "explicacion": "El recibo de CFE vigente acredita el domicilio físico del solicitante."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Revisión de Documentos",
+      "descripcion": "Revisa los datos de cada documento y decide si se aprueba o se rechaza.",
+      "mecanica": "3 inspecciones",
+      "casos": [
+        {
+          "id": "N3-C1",
+          "tipo": "inspector",
+          "documento": "nss",
+          "contexto": "Alta de trabajador en empresa formal.",
+          "campos": {
+            "titular": "Carlos Mendoza Ruiz",
+            "folio": "4598A201934",
+            "emision": "Vigente"
+          },
+          "es_valido": false,
+          "explicacion": "El NSS debe tener exactamente 11 dígitos numéricos, sin letras."
+        },
+        {
+          "id": "N3-C2",
+          "tipo": "inspector",
+          "documento": "curp",
+          "contexto": "Validación de identidad para trámite de beca.",
+          "campos": {
+            "titular": "Sofía Ramírez López",
+            "fecha_nacimiento": "14/05/1998",
+            "clave": "RALS980514MDFMPF09"
+          },
+          "es_valido": true,
+          "explicacion": "La CURP tiene 18 caracteres y la fecha (980514) coincide con el nacimiento."
+        },
+        {
+          "id": "N3-C3",
+          "tipo": "inspector",
+          "documento": "correo",
+          "contexto": "Registro de contacto para avisos oficiales.",
+          "campos": {
+            "titular": "Laura Jiménez Soto",
+            "direccion": "laura.jimenez.gmail.com",
+            "uso": "Notificaciones"
+          },
+          "es_valido": false,
+          "explicacion": "Un correo electrónico válido debe llevar el símbolo @ y un dominio."
+        }
+      ]
+    }
+  ]
+}

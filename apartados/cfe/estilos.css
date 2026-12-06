@@ -1,0 +1,582 @@
+
+:root {
+    --principal: #142B4A;
+    --secundario: #F5EEDC;
+    --botones: #315B7D;
+    --fondo: #FCFAF5;
+    --blanco: #FFFFFF;
+    --texto: #263445;
+    --borde: #DCE3E9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background: var(--principal);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icono {
+    font-size: 38px;
+}
+
+.logo h1 {
+    font-size: 23px;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #DCE5EE;
+}
+
+nav {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #E8D7AC;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 440px;
+    background:
+        linear-gradient(90deg, rgba(20,43,74,.96), rgba(20,43,74,.72)),
+        linear-gradient(135deg, #315B7D, #142B4A);
+    display: flex;
+    align-items: center;
+    padding: 65px 9%;
+    color: white;
+}
+
+.portada-contenido {
+    max-width: 700px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: #E8D7AC;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.portada h2 {
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.portada p {
+    max-width: 600px;
+    margin-bottom: 25px;
+    color: #EDF2F7;
+}
+
+/* BOTONES */
+
+.boton,
+.boton-secundario {
+    display: inline-block;
+    background: var(--botones);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.boton:hover,
+.boton-secundario:hover {
+    background: var(--principal);
+    transform: translateY(-2px);
+}
+
+/* SECCIONES */
+
+.seccion {
+    padding: 70px 8%;
+}
+
+.fondo-claro {
+    background: var(--secundario);
+}
+
+.titulo-seccion {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 38px;
+}
+
+.titulo-seccion span {
+    color: var(--botones);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion h2 {
+    color: var(--principal);
+    font-size: clamp(25px, 4vw, 35px);
+    margin: 8px 0;
+}
+
+.titulo-seccion p {
+    color: #66717D;
+}
+
+/* TARJETAS */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(20,43,74,.06);
+}
+
+.tarjeta h3 {
+    color: var(--principal);
+    margin-bottom: 12px;
+}
+
+.tarjeta p,
+.tarjeta li {
+    font-size: 14px;
+}
+
+.tarjeta ol,
+.tarjeta ul {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+/* INFORMACIÓN */
+
+.informacion-destacada,
+.formula,
+.aviso {
+    background: #E9EFF4;
+    border-left: 5px solid var(--botones);
+    border-radius: 8px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.informacion-destacada h3 {
+    color: var(--principal);
+    margin-bottom: 10px;
+}
+
+.informacion-destacada ul {
+    padding-left: 22px;
+}
+
+.centro {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.numero-grande {
+    color: #B7C8D7;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.enlace {
+    color: var(--botones);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nota {
+    color: #66717D;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* VIDEOS */
+
+.tutorial {
+    border-top: 5px solid var(--botones);
+}
+
+.tutorial video {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: #142B4A;
+}
+
+/* TRÍPTICO */
+
+.triptico {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.panel-triptico {
+    background: white;
+    border: 1px solid #D9D4C8;
+    border-radius: 10px;
+    padding: 25px 20px;
+    min-height: 245px;
+    box-shadow: 0 4px 12px rgba(20,43,74,.07);
+}
+
+.panel-triptico span {
+    color: var(--botones);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.panel-triptico h3 {
+    color: var(--principal);
+    margin: 15px 0;
+}
+
+.panel-triptico p,
+.panel-triptico li {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.panel-triptico ul {
+    padding-left: 18px;
+}
+
+.portada-triptico {
+    background: var(--principal);
+    color: white;
+}
+
+.portada-triptico h3,
+.portada-triptico strong {
+    color: white;
+}
+
+.portada-triptico span {
+    color: #E8D7AC;
+}
+
+.rayo {
+    font-size: 55px;
+    margin: 12px 0;
+}
+
+/* CALCULADORA */
+
+.calculadora-contenedor {
+    max-width: 1050px;
+    margin: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20,43,74,.08);
+}
+
+.tabla-calculadora {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-x: auto;
+}
+
+.fila-calculadora {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 10px;
+    align-items: center;
+    min-width: 650px;
+}
+
+.fila-calculadora label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--principal);
+}
+
+.fila-calculadora input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.fila-titulos {
+    color: var(--principal);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 0;
+    border-bottom: 2px solid var(--borde);
+}
+
+.boton-calcular {
+    margin-top: 25px;
+    width: 100%;
+}
+
+.formula {
+    margin-bottom: 0;
+}
+
+.formula h3 {
+    color: var(--principal);
+    margin-bottom: 8px;
+}
+
+/* MANUAL */
+
+.manual {
+    background: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+.manual h3 {
+    color: var(--principal);
+    margin: 20px 0 8px;
+}
+
+.manual h3:first-child {
+    margin-top: 0;
+}
+
+.manual ol,
+.manual ul {
+    padding-left: 25px;
+}
+
+.ejemplo {
+    background: var(--secundario);
+    color: var(--principal);
+    padding: 14px;
+    margin: 12px 0;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: var(--principal);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h3 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #DCE5EE;
+}
+
+/* ADAPTACIÓN A TABLET */
+
+@media (max-width: 850px) {
+    .encabezado {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .triptico {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ADAPTACIÓN A CELULAR */
+
+@media (max-width: 600px) {
+    .seccion {
+        padding: 48px 5%;
+    }
+
+    .portada {
+        padding: 55px 6%;
+    }
+
+    .tarjetas,
+    .dos-columnas,
+    .triptico {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .calculadora-contenedor {
+        padding: 15px;
+    }
+
+    .manual {
+        padding: 20px;
+    }
+}
+
+/* IMPRESIÓN DEL TRÍPTICO Y RESULTADOS */
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    /*
+       TRÍPTICO:
+       Solo se imprime la sección #triptico.
+    */
+
+    body:has(#triptico) * {
+        visibility: hidden !important;
+    }
+
+    body:has(#triptico) #triptico,
+    body:has(#triptico) #triptico * {
+        visibility: visible !important;
+    }
+
+    body:has(#triptico) #triptico {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 10px;
+        margin: 0;
+        background: white !important;
+    }
+
+    body:has(#triptico) #triptico .titulo-seccion,
+    body:has(#triptico) #triptico .centro {
+        display: none !important;
+    }
+
+    body:has(#triptico) #triptico .triptico {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+    }
+
+    body:has(#triptico) #triptico .panel-triptico {
+        min-height: 240px;
+        break-inside: avoid;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body:has(#triptico) #triptico .portada-triptico {
+        background: #142B4A !important;
+        color: white !important;
+    }
+
+    /*
+       RESULTADOS PHP:
+       Se imprimen los resultados sin encabezado ni pie.
+    */
+
+    body:not(:has(#triptico)) .encabezado,
+    body:not(:has(#triptico)) footer {
+        display: none !important;
+    }
+
+    body:not(:has(#triptico)) .seccion {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        padding: 10px !important;
+    }
+
+    body:not(:has(#triptico)) .seccion * {
+        visibility: visible !important;
+    }
+
+    body:not(:has(#triptico)) .centro {
+        display: none !important;
+    }
+
+    body:not(:has(#triptico)) .calculadora-contenedor {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    @page {
+        margin: 10mm;
+    }
+}

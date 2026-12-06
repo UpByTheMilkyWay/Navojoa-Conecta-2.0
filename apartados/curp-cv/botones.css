@@ -1,0 +1,607 @@
+
+/* =====================================
+   MENÚ FLOTANTE - NAVOJOA CONECTA 2.0
+===================================== */
+
+.menu-extra {
+    position: fixed;
+    right: 20px;
+    bottom: 110px;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* =====================================
+   BOTÓN OPCIONES
+===================================== */
+.menu-extra-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+    min-width: 0;
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 15px;
+
+    background-color: var(--principal);
+    color: var(--secundario);
+
+    font: bold 17px cursive;
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(20, 43, 74, 0.20);
+
+    transition:
+        background-color 0.35s ease,
+        transform 0.35s cubic-bezier(.22, 1, .36, 1),
+        box-shadow 0.35s ease;
+}
+
+/* AGRANDAMIENTO */
+.menu-extra-toggle:hover {
+    background-color: var(--botones);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 7px 16px rgba(154, 164, 176, 0.22);
+}
+
+/* FLECHA */
+
+/* ICONO DEL BOTÓN */
+.menu-extra-toggle .flecha {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+/* GIRO DE 45° AL ABRIR */
+.menu-extra.abierto .flecha {
+    transform: rotate(45deg);
+}
+
+/* =====================================
+   CONTENEDOR DE OPCIONES
+===================================== */
+
+.menu-extra-opciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+
+    max-height: 0;
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(18px);
+
+    transition:
+        max-height 0.5s ease,
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(.22, 1, .36, 1),
+        visibility 0.4s;
+}
+
+/* =====================================
+   BOTONES INDIVIDUALES
+===================================== */
+
+.menu-extra-opciones a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: var(--botones);
+    color: white;
+
+    text-decoration: none;
+    font-family: cursive;
+    font-weight: bold;
+
+    box-shadow: 0 3px 10px rgba(20, 43, 74, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(18px) scale(0.92);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.45s cubic-bezier(.22, 1, .36, 1),
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        visibility 0s linear 0.45s;
+}
+
+/* CERRAR SESIÓN - ABAJO - MÁS GRANDE */
+
+.menu-extra-opciones a:nth-child(3) {
+    width: 195px;
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+/* AYUDA - MEDIANO */
+
+.menu-extra-opciones a:nth-child(2) {
+    width: 170px;
+    padding: 13px 18px;
+    font-size: 15px;
+}
+
+/* ACERCA - ARRIBA - MÁS PEQUEÑO */
+
+.menu-extra-opciones a:nth-child(1) {
+    width: 150px;
+    padding: 11px 16px;
+    font-size: 14px;
+}
+
+/* HOVER: MISMO AGRANDAMIENTO */
+
+.menu-extra-opciones a:hover {
+    background-color: var(--principal);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 7px 16px rgba(20, 43, 74, 0.22);
+}
+
+/* =====================================
+   MENÚ ABIERTO
+===================================== */
+
+.menu-extra.abierto .menu-extra-opciones {
+    max-height: 260px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+/* APARICIÓN DE LOS BOTONES */
+
+.menu-extra.abierto .menu-extra-opciones a {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+
+    transition:
+    opacity 0.4s ease,
+    transform 0.45s cubic-bezier(.22, 1, .36, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    visibility 0s;
+}
+
+/* CASCADA DE ABAJO HACIA ARRIBA */
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(3) {
+    transition-delay: 0s;
+}
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(2) {
+    transition-delay: 0.08s;
+}
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(1) {
+    transition-delay: 0.16s;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .menu-extra {
+        right: 12px;
+        bottom: 100px;
+        gap: 10px;
+    }
+
+    .menu-extra-toggle {
+        padding: 13px 20px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .menu-extra {
+        right: 10px;
+        bottom: 90px;
+    }
+
+    .menu-extra-opciones a:nth-child(1) {
+        width: 145px;
+    }
+
+    .menu-extra-opciones a:nth-child(2) {
+        width: 165px;
+    }
+
+    .menu-extra-opciones a:nth-child(3) {
+        width: 185px;
+    }
+}
+/* =====================================
+   MENÚ ACERCA, AYUDA Y CERRAR SESIÓN
+===================================== */
+
+/* =====================================
+   MENÚ FLOTANTE ASCENDENTE
+   ACERCA - AYUDA - CERRAR SESIÓN
+===================================== */
+
+.menu-extra {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.menu-extra-toggle {
+    order: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: var(--principal);
+    color: var(--secundario);
+
+    font: bold 17px cursive;
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(20, 43, 74, 0.20);
+
+    transition:
+        background 0.35s ease,
+        transform 0.35s cubic-bezier(.22, 1, .36, 1),
+        box-shadow 0.35s ease;
+}
+
+.menu-extra-toggle:hover {
+    background: var(--botones);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(20, 43, 74, 0.18);
+}
+
+/* FLECHA */
+
+.menu-extra-toggle .flecha {
+    display: inline-block;
+    transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.menu-extra.abierto .flecha {
+    transform: rotate(180deg);
+}
+
+/* CONTENEDOR DE LOS 3 BOTONES */
+
+.menu-extra-opciones {
+    order: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* ESTADO CERRADO */
+
+.menu-extra-opciones a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--botones);
+    color: white;
+
+    text-decoration: none;
+    font-family: cursive;
+    font-weight: bold;
+
+    box-shadow: 0 3px 10px rgba(20, 43, 74, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(22px) scale(0.92);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.55s cubic-bezier(.16, 1, .3, 1),
+        background 0.3s ease,
+        visibility 0s linear 0.55s;
+}
+
+/* TAMAÑOS: MÁS GRANDE ABAJO, MÁS PEQUEÑO ARRIBA */
+
+/* ACERCA - ARRIBA - MÁS PEQUEÑO */
+
+.menu-extra-opciones a:nth-child(1) {
+    width: 150px;
+    padding: 11px 16px;
+    font-size: 14px;
+}
+
+/* AYUDA - MEDIANO */
+
+.menu-extra-opciones a:nth-child(2) {
+    width: 170px;
+    padding: 13px 18px;
+    font-size: 15px;
+}
+
+/* CERRAR SESIÓN - ABAJO - MÁS GRANDE */
+
+.menu-extra-opciones a:nth-child(3) {
+    width: 195px;
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+/* HOVER */
+
+.menu-extra-opciones a:hover {
+    background: var(--principal);
+}
+
+/* =====================================
+   MENÚ ABIERTO
+   DESLIZAMIENTO ASCENDENTE
+===================================== */
+
+.menu-extra.abierto .menu-extra-opciones a {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.55s cubic-bezier(.16, 1, .3, 1),
+        background 0.3s ease,
+        visibility 0s;
+}
+
+/* SALE PRIMERO EL BOTÓN INFERIOR */
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(3) {
+    transition-delay: 0s;
+}
+
+/* DESPUÉS AYUDA */
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(2) {
+    transition-delay: 0.08s;
+}
+
+/* POR ÚLTIMO ACERCA */
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(1) {
+    transition-delay: 0.16s;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    .menu-extra {
+        right: 15px;
+        bottom: 15px;
+        gap: 10px;
+    }
+
+    .menu-extra-toggle {
+        
+        padding: 13px 20px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .menu-extra-opciones a:nth-child(1) {
+        width: 145px;
+    }
+
+    .menu-extra-opciones a:nth-child(2) {
+        width: 165px;
+    }
+
+    .menu-extra-opciones a:nth-child(3) {
+        width: 185px;
+    }
+
+}
+
+/* Animación del botón Opciones */
+.menu-extra-toggle {
+    transition:
+        transform 0.6s cubic-bezier(.22, 1, .36, 1),
+        width 0.4s ease,
+        padding 0.4s ease,
+        border-radius 0.4s ease;
+}
+
+/* Cuando el menú está abierto, el botón sube */
+.menu-extra.abierto .menu-extra-toggle {
+    transform: translateY(-115px);
+}
+/* =====================================
+   POSICIÓN DEL MENÚ SOBRE LA NAVEGACIÓN
+===================================== */
+
+.menu-extra {
+    position: fixed !important;
+    right: 20px;
+    bottom: 125px; /* Espacio para la barra de navegación */
+    z-index: 2000;
+
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* BOTÓN OPCIONES: SIEMPRE SOBRE LA BARRA */
+.menu-extra-toggle {
+    position: relative;
+    transform: none !important;
+    margin: 0;
+    z-index: 2001;
+}
+
+/* QUITAR EL MOVIMIENTO EXCESIVO DEL BOTÓN */
+.menu-extra.abierto .menu-extra-toggle {
+    transform: none !important;
+}
+
+/* CONTENEDOR DE LOS TRES BOTONES */
+.menu-extra-opciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+
+    max-height: 0;
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(20px);
+
+    transition:
+        max-height 0.5s ease,
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(.22, 1, .36, 1),
+        visibility 0.4s;
+}
+
+/* AL ABRIR, LOS BOTONES SE DESPLIEGAN HACIA ARRIBA */
+.menu-extra.abierto .menu-extra-opciones {
+    max-height: 260px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+/* TAMAÑOS: MÁS GRANDE ABAJO, MÁS PEQUEÑO ARRIBA */
+.menu-extra-opciones a:nth-child(1) {
+    width: 150px;
+    padding: 11px;
+    font-size: 14px;
+}
+
+.menu-extra-opciones a:nth-child(2) {
+    width: 170px;
+    padding: 13px;
+    font-size: 15px;
+}
+
+.menu-extra-opciones a:nth-child(3) {
+    width: 195px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+/* ASEGURAR QUE NINGÚN BOTÓN SE DESPLACE HACIA ABAJO */
+.menu-extra-opciones a {
+    flex-shrink: 0;
+    transform: translateY(15px);
+
+    transition:
+        transform 0.45s cubic-bezier(.22, 1, .36, 1),
+        opacity 0.35s ease;
+}
+
+.menu-extra.abierto .menu-extra-opciones a {
+    transform: translateY(0);
+}
+
+/* APERTURA ESCALONADA DE ABAJO HACIA ARRIBA */
+.menu-extra.abierto .menu-extra-opciones a:nth-child(3) {
+    transition-delay: 0.05s;
+}
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.menu-extra.abierto .menu-extra-opciones a:nth-child(1) {
+    transition-delay: 0.20s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .menu-extra {
+        right: 12px;
+        bottom: 115px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-extra {
+        right: 10px;
+        bottom: 100px;
+    }
+}
+
+/* ANIMACIÓN HOVER DE LOS BOTONES DEL MENÚ */
+.menu-extra-opciones a:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--principal);
+    box-shadow: 0 6px 15px rgba(20, 43, 74, 0.20);
+}
+
+/* ANIMACIÓN DEL BOTÓN OPCIONES */
+.menu-extra-toggle:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 6px 15px rgba(20, 43, 74, 0.20);
+}

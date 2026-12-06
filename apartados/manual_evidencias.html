@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../botones.css">
+    <link rel="stylesheet" href="../busqueda.css">
+    <link rel="stylesheet" href="../controles-musica.css">
+<style>
+
+        :root {
+            --principal: #142B4A;
+            --secundario: #F5EEDC;
+            --botones: #315B7D;
+            --fondo: #FCFAF5;
+            --texto: #333333;
+            --texto-suave: #687586;
+            --blanco: #FFFFFF;
+            --borde: #DCE2E8;
+            --sombra: 0 3px 14px rgba(20, 43, 74, 0.08);
+            --radio: 16px;
+        }
+
+
+
+
+</style>
+</head>
+<body>
+    <div class="reproductor-flotante" id="reproductor">
+    <button
+        type="button"
+        class="reproductor-toggle"
+        id="reproductorToggle"
+        aria-expanded="false"
+        aria-controls="controlesMusica">
+        ›
+    </button>
+
+    <div class="controles-musica" id="controlesMusica">
+
+        <details class="volumen-menu">
+            <summary
+                class="boton-volumen"
+                aria-label="Mostrar volumen"
+                title="Volumen">
+                🔊
+            </summary>
+            <div class="panel-volumen">
+                <label for="volumenMusica"></label>
+                <input
+                    type="range"
+                    id="volumenMusica"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.3">
+            </div>
+        </details>
+        <div class="botones-musica">
+            <button id="btnAnterior" type="button"
+                aria-label="Canción anterior" title="Anterior">
+                ⏮
+            </button>
+            <button id="btnMusica" type="button"
+                aria-label="Reproducir música" title="Play / Pausa">
+                ▶
+            </button>
+            <button id="btnSiguiente" type="button"
+                aria-label="Siguiente canción" title="Siguiente">
+                ⏭
+            </button>
+        </div>
+    </div>
+</div>
+    
+<div class="menu-extra" id="menuExtra">
+
+    <button type="button"
+            class="menu-extra-toggle"
+            id="menuExtraToggle"
+            aria-expanded="false"
+            aria-controls="menuExtraOpciones">
+
+        <span class="texto-menu"></span>
+        <span class="flecha">✮</span>
+    </button>
+
+    <div class="menu-extra-opciones" id="menuExtraOpciones">
+
+        <a href="../acerca.php">
+            ✮ Acerca
+        </a>
+
+        <a href="../ayuda.php">
+            Ayuda
+        </a>
+
+        <a href="../index.php?cerrar=1">
+            Cerrar sesión
+        </a>
+
+    </div>
+
+</div>
+
+   <aside class="barra-lateral" id="barraLateral">
+    <nav class="menu">
+        <a href="../index.php" class="enlace">
+            <span class="icono">⌂</span>
+            <span class="texto">Inicio</span>
+        </a>
+
+        <a href="../tramites.php" class="enlace activo">
+            <span class="icono"></span>
+            <span class="texto">Trámites</span>
+        </a>
+
+        <a href="../comunidad.php" class="enlace">
+            <span class="icono"></span>
+            <span class="texto">Comunidad</span>
+        </a>
+
+        <a href="../herramientas.php" class="enlace ">
+            <span class="icono"></span>
+            <span class="texto">Herramientas</span>
+        </a>
+
+        <a href="../perfil.php" class="enlace ">
+            <span class="icono"></span>
+            <span class="texto">Perfil</span>
+        </a>
+    </nav>
+</aside>
+
+<div class="app-frame">
+</div>
+
+<script src="..//botones.js"></script>
+<script src="../musica.js"></script>
+
+</body>
+</html>
